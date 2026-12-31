@@ -4,6 +4,20 @@ Aplicativo local para Windows que baixa o áudio de vídeos do YouTube e convert
 (com capa e tags), usando **yt-dlp** + **ffmpeg**. Tudo fica dentro desta pasta — nada é
 instalado no sistema.
 
+## Instalação (só ao baixar do GitHub)
+
+As bibliotecas e o ffmpeg não ficam no repositório. Com Python 3 e Node.js instalados, faça uma
+vez, na pasta do projeto:
+
+1. Instale o yt-dlp e o mutagen na pasta `vendor`:
+
+   ```powershell
+   python -m pip install --target vendor -r requirements.txt
+   ```
+
+2. Baixe o **ffmpeg essentials** em <https://www.gyan.dev/ffmpeg/builds/>, extraia e copie
+   `ffmpeg.exe` e `ffprobe.exe` (pasta `bin`) para `tools\ffmpeg\` (crie a pasta se não existir).
+
 ## Como abrir
 
 Dê dois cliques em **`Iniciar YouTube MP3.bat`**.
@@ -57,8 +71,9 @@ O yt-dlp é atualizado com frequência porque o YouTube muda com frequência. O 
 ```
 app.py                     aplicativo (Tkinter)
 Iniciar YouTube MP3.bat    atalho para abrir sem janela de console
+requirements.txt           versões do yt-dlp e do mutagen para a instalação
 vendor/                    yt-dlp e mutagen (Python) — não apague
-tools/ffmpeg/              ffmpeg, ffprobe e ffplay locais — não apague
+tools/ffmpeg/              ffmpeg e ffprobe locais — não apague
 _cache/                    cache do yt-dlp (scripts solucionadores de desafios) — pode apagar
 MP3/                       pasta de destino padrão
 ```
